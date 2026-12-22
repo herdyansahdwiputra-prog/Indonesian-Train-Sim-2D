@@ -1,0 +1,31 @@
+:root{--ink:#0f1c27;--panel:rgba(12,24,34,.84);--line:rgba(255,255,255,.14);--text:#eef3f6;--mute:#9fb2bf;--red:#e4262c;--amber:#f7c52b;--ok:#3ecf8e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(--text);font:600 15px/1.2 "Roboto Condensed","Arial Narrow",system-ui,sans-serif;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block}
+#hud{position:fixed;top:max(10px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:6px}
+.chip{display:flex;align-items:center;gap:8px;min-height:34px;padding:6px 12px;background:var(--panel);border:1px solid var(--line);border-radius:6px;letter-spacing:.02em}
+.lamp{width:10px;height:10px;border-radius:50%;background:#6b7c88;flex:none}
+.on .lamp{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.busy .lamp{background:var(--amber);box-shadow:0 0 8px var(--amber);animation:blink .6s steps(2) infinite}
+.bar{display:none;width:60px;height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.busy .bar{display:block}
+.bar span{display:block;height:100%;background:var(--amber);transform-origin:left;transform:scaleX(0)}
+@keyframes blink{50%{opacity:.25}}
+#controls{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:10px}
+#testDrive{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:10px}
+.btn{min-width:150px;min-height:58px;padding:10px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font:inherit;font-weight:700;letter-spacing:.03em;cursor:pointer}
+.btn:active:not(:disabled){transform:translateY(1px);background:#1b3345}
+.btn:disabled{opacity:.38;cursor:default}
+#btnRaise:not(:disabled){border-color:var(--ok)}
+#btnLower:not(:disabled){border-color:var(--amber)}
+.btn.alt{min-width:110px;border-color:var(--red)}
+#chipSpeed b{font-variant-numeric:tabular-nums;min-width:74px;display:inline-block}
+#toast{position:fixed;top:max(10px,env(safe-area-inset-top));left:50%;transform:translate(-50%,-140%);max-width:min(70vw,520px);padding:10px 16px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:6px;transition:transform .18s ease-out;pointer-events:none;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+#toast.err{border-left-color:var(--red)}
+#toast.ok{border-left-color:var(--ok)}
+#rotate,#loading{position:fixed;inset:0;display:none;place-items:center;background:var(--ink);font-size:18px;z-index:9}
+#loading{display:grid}
+#loading.hide{display:none}
+@media (orientation:portrait){#rotate{display:grid}}
+@media (prefers-reduced-motion:reduce){.busy .lamp{animation:none}#toast{transition:none}}
